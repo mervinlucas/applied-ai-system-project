@@ -1,0 +1,8 @@
+flowchart TD
+    A[User Input] --> B[DocuBot]
+    B --> C[Document Retriever]
+    C --> D[Relevant Document Chunks]
+    D --> E[LLM]
+    E --> F[Generated Answer]
+    F --> G[Evaluation and Guardrails]
+    G --> H[User]
