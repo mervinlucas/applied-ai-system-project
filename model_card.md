@@ -115,3 +115,27 @@ DocuBot could cause problems if someone trusts an incorrect answer, especially w
 - Do not allow the LLM to invent information when the documents do not provide an answer.
 - Test the system with questions that should have answers and questions that should be refused.
 - Keep API keys and other sensitive information secure.
+
+---
+
+## 8. AI Collaboration and Reflection
+
+**How did I collaborate with AI during this project?**
+
+I used AI to help debug issues, improve retrieval, organize the project, and create documentation. It helped me understand how different parts of the RAG system work together and identify areas where the system could be more reliable.
+
+**One AI suggestion I accepted:**
+
+I accepted the suggestion to improve retrieval by removing common words and adding a minimum relevance score. This helped prevent irrelevant document sections from being returned when users asked questions.
+
+**One AI suggestion I rejected or changed:**
+
+I decided not to implement semantic search using embeddings for this project. Although it could improve retrieval accuracy, I kept the existing keyword-based approach because it was simpler and more manageable within the project scope.
+
+**What surprised me during reliability testing?**
+
+I was surprised that the system could retrieve relevant information but still fail to generate the correct answer. I also noticed that a 75% retrieval hit rate does not guarantee that the final answers will always be accurate.
+
+**What did I learn?**
+
+I learned that building an AI system involves more than connecting a language model to an application. Retrieval quality, testing, error handling, and responsible AI practices all affect how reliable the final system is.

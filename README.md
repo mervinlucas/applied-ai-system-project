@@ -1,82 +1,157 @@
-# DocuBot
+# DocuBot — Applied AI System
 
-DocuBot is a small documentation assistant that helps answer developer questions about a codebase.  
-It can operate in three different modes:
+## Project Summary
 
-1. **Naive LLM mode**  
-   Sends the entire documentation corpus to a Gemini model and asks it to answer the question.
+DocuBot is a Retrieval-Augmented Generation (RAG) system that answers questions using project documentation. It retrieves relevant document sections and provides them to a language model to generate answers grounded in the available information.
 
-2. **Retrieval only mode**  
-   Uses a simple indexing and scoring system to retrieve relevant snippets without calling an LLM.
+## Original Project
 
-3. **RAG mode (Retrieval Augmented Generation)**  
-   Retrieves relevant snippets, then asks Gemini to answer using only those snippets.
+This project extends the original **DocuBot Tinker Activity** from Module 4. The original project demonstrated how to use document retrieval and an LLM to answer questions about technical documentation.
 
-The docs folder contains realistic developer documents (API reference, authentication notes, database notes), but these files are **just text**. They support retrieval experiments and do not require students to set up any backend systems.
+The extended system adds retrieval evaluation, an architecture diagram, and reliability testing to improve transparency and demonstrate how well the system retrieves relevant information.
 
----
+## Features
 
-## Setup
+- Retrieval-Augmented Generation (RAG)
+- Document-based question answering
+- Three operating modes:
+  - Naive LLM (no retrieval)
+  - Retrieval only
+  - RAG (retrieval + LLM)
+- Retrieval evaluation script
+- Documentation-based answers
+- Unknown-answer handling
 
-### 1. Install Python dependencies
+## Architecture Overview
 
-    pip install -r requirements.txt
+The system follows this process:
 
-### 2. Configure environment variables
+1. The user submits a question.
+2. DocuBot searches the available documentation.
+3. Relevant document sections are retrieved.
+4. The retrieved information is passed to the language model.
+5. The model generates an answer based on the documentation.
+6. The system returns the answer to the user.
 
-Copy the example file:
+The architecture diagram is available in `diagrams/architecture.mmd`.
 
-    cp .env.example .env
+## Project Structure
 
-Then edit `.env` to include your Gemini API key:
+```text
+.
+├── assets/
+├── diagrams/
+│   └── architecture.mmd
+├── docs/
+├── dataset.py
+├── docubot.py
+├── evaluation.py
+├── llm_client.py
+├── main.py
+├── model_card.md
+├── requirements.txt
+└── README.md
+```
 
-    GEMINI_API_KEY=your_api_key_here
+## Setup Instructions
 
-If you do not set a Gemini key, you can still run retrieval only mode.
+Clone the repository:
 
----
+```bash
+git clone https://github.com/mervinlucas/applied-ai-system-project.git
+cd applied-ai-system-project
+```
 
-## Running DocuBot
+Install dependencies:
 
-Start the program:
+```bash
+pip install -r requirements.txt
+```
 
-    python main.py
+Run the application:
 
-Choose a mode:
+```bash
+python3 main.py
+```
 
-- **1**: Naive LLM (Gemini reads the full docs)  
-- **2**: Retrieval only (no LLM)  
-- **3**: RAG (retrieval + Gemini)
+Run the retrieval evaluation:
 
-You can use built in sample queries or type your own.
+```bash
+python3 evaluation.py
+```
 
----
+## Sample Interactions
 
-## Running Retrieval Evaluation (optional)
+### Example 1: Authentication
 
-    python evaluation.py
+**Input:**
+```text
+Where is the auth token generated?
+```
 
-This prints simple retrieval hit rates for sample queries.
+**Output:**
+```text
+I do not know based on the docs I have.
+```
 
----
+### Example 2: Database Connection
 
-## Modifying the Project
+**Input:**
+```text
+How do I connect to the database?
+```
 
-You will primarily work in:
+**Output:**
+```text
+You can configure the database using the
+DATABASE_URL environment variable.
 
-- `docubot.py`  
-  Implement or improve the retrieval index, scoring, and snippet selection.
+If omitted, the application uses a local
+SQLite database file.
+```
 
-- `llm_client.py`  
-  Adjust the prompts and behavior of LLM responses.
+### Example 3: API Endpoint
 
-- `dataset.py`  
-  Add or change sample queries for testing.
+**Input:**
+```text
+Which endpoint lists all users?
+```
 
----
+**Output:**
+```text
+The endpoint that lists all users is
+GET /api/users.
+```
 
-## Requirements
+## Design Decisions
 
-- Python 3.9+
-- A Gemini API key for LLM features (only needed for modes 1 and 3)
-- No database, no server setup, no external services besides LLM calls
+RAG was selected because it allows the language model to use relevant documentation instead of relying entirely on its general knowledge.
+
+The system also includes a retrieval-only mode to help evaluate document retrieval separately from language generation.
+
+An additional decision was to allow the system to respond that it does not know when the documentation does not provide enough information. This helps reduce unsupported answers.
+
+## Testing and Reliability
+
+The retrieval evaluation was run using:
+
+```bash
+python3 evaluation.py
+```
+
+**Results:**
+
+- Total queries: 8
+- Successful retrievals: 6
+- Failed retrievals: 2
+- Hit rate: 0.75 (75%)
+
+The system successfully retrieved relevant documentation for authentication, API endpoints, and token refresh questions.
+
+Some retrieval issues occurred with database connection questions and questions where the documentation did not contain relevant information.
+
+The RAG application was also tested using eight sample questions. It successfully generated several documentation-based answers and returned unknown responses when it could not provide an answer.
+
+## Reflection
+
+This project helped me understand how retrieval and language models can work together to answer questions using specific information. I also learned that getting an answer from an LLM does not necessarily mean the answer is accurate. Testing retrieval performance and handling missing information are important parts of building a reliable AI system.
